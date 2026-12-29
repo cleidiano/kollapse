@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1" # pega versões novas do agente sem depender de commits
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        agent: ["2.33.1", "2.34.0", "latest.release"]
+        kotlin: ["2.2.20", "2.4.21"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: corretto
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew build -PagentVersion=${{ matrix.agent }} -PkotlinVersion=${{ matrix.kotlin }}
