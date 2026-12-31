@@ -1,6 +1,6 @@
 # Kollapse
 
-Extensão do agente OpenTelemetry Java que deixa **um span por chamada** de `open suspend fun`
+Uma experimentação com extensão do agente OpenTelemetry Java que deixa **um span por chamada** de `open suspend fun`
 anotada com `@WithSpan`, sem mudar o agente nem a aplicação.
 
 ## Uso
